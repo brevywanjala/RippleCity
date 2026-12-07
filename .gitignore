@@ -1,0 +1,30 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local graph stores; only the clean synthetic submission snapshot is published
+/data/*
+!/data/submission.relate/
+# Relate lock files contain required storage-role metadata; preserve them.
+/data/submission.relate/**/.cypherlite.writer
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Editors and operating systems
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+/node_modules/
+/dist/

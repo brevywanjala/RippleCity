@@ -1,0 +1,166 @@
+{
+  "generated_at": "2026-11-13T14:28:38.982074+00:00",
+  "seed": 42,
+  "environment": {
+    "python": "3.15.1",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "scale_benchmark": [
+    {
+      "requested_nodes": 150,
+      "actual_nodes": 150,
+      "relationships": 295,
+      "ticks": 5,
+      "median_runtime_ms": 6.25,
+      "events": 13
+    },
+    {
+      "requested_nodes": 1000,
+      "actual_nodes": 1000,
+      "relationships": 304,
+      "ticks": 5,
+      "median_runtime_ms": 32.38,
+      "events": 13
+    },
+    {
+      "requested_nodes": 5000,
+      "actual_nodes": 5000,
+      "relationships": 304,
+      "ticks": 5,
+      "median_runtime_ms": 181.8,
+      "events": 13
+    },
+    {
+      "requested_nodes": 10000,
+      "actual_nodes": 10000,
+      "relationships": 304,
+      "ticks": 5,
+      "median_runtime_ms": 387.31,
+      "events": 13
+    }
+  ],
+  "ablations": {
+    "graph_vs_flat_no_relationships": {
+      "graph": {
+        "events": 17,
+        "failed_nodes": 11,
+        "at_risk_nodes": 1,
+        "population_affected": 160000,
+        "critical_facilities_at_risk": [
+          "SUB-04",
+          "WTP-02",
+          "WP-03",
+          "H-02",
+          "EM-02"
+        ]
+      },
+      "flat_control": {
+        "events": 1,
+        "failed_nodes": 1,
+        "at_risk_nodes": 0,
+        "population_affected": 0,
+        "critical_facilities_at_risk": [
+          "SUB-04"
+        ]
+      }
+    },
+    "pivotal_edge_mutation": {
+      "removed_edge_count": 1,
+      "graph": {
+        "events": 17,
+        "failed_nodes": 11,
+        "at_risk_nodes": 1,
+        "population_affected": 160000,
+        "critical_facilities_at_risk": [
+          "SUB-04",
+          "WTP-02",
+          "WP-03",
+          "H-02",
+          "EM-02"
+        ]
+      },
+      "edge_removed": {
+        "events": 13,
+        "failed_nodes": 10,
+        "at_risk_nodes": 0,
+        "population_affected": 50000,
+        "critical_facilities_at_risk": [
+          "SUB-04",
+          "WTP-02",
+          "EM-02"
+        ]
+      }
+    },
+    "planner_comparison": [
+      {
+        "plan_id": "PLAN-03-RAPID-SWITCH",
+        "plan_name": "Rapid Automated Tie-Line Rerouting",
+        "strategy_type": "RAPID_SWITCH",
+        "is_feasible": true,
+        "total_cost_usd": 7500.0,
+        "total_crews_required": 1,
+        "critical_facility_hours_at_risk": 10.25,
+        "population_hours_affected": 162500.0,
+        "time_to_full_stabilization_minutes": 180.0,
+        "final_failed_nodes_count": 6,
+        "final_at_risk_nodes_count": 0,
+        "composite_resilience_score": 9337.5,
+        "relative_improvement_pct": 62.7,
+        "validation_status": "VERIFIED_BY_SIMULATION"
+      },
+      {
+        "plan_id": "PLAN-02-GRAPH-AWARE",
+        "plan_name": "Graph-Aware Targeted Interventions",
+        "strategy_type": "GRAPH_AWARE",
+        "is_feasible": true,
+        "total_cost_usd": 12500.0,
+        "total_crews_required": 3,
+        "critical_facility_hours_at_risk": 10.5,
+        "population_hours_affected": 162500.0,
+        "time_to_full_stabilization_minutes": 180.0,
+        "final_failed_nodes_count": 6,
+        "final_at_risk_nodes_count": 0,
+        "composite_resilience_score": 9367.5,
+        "relative_improvement_pct": 62.5,
+        "validation_status": "VERIFIED_BY_SIMULATION"
+      },
+      {
+        "plan_id": "PLAN-00-BASELINE",
+        "plan_name": "No Intervention (Passive Baseline)",
+        "strategy_type": "DO_NOTHING",
+        "is_feasible": true,
+        "total_cost_usd": 0.0,
+        "total_crews_required": 0,
+        "critical_facility_hours_at_risk": 15.75,
+        "population_hours_affected": 465000.0,
+        "time_to_full_stabilization_minutes": 180.0,
+        "final_failed_nodes_count": 11,
+        "final_at_risk_nodes_count": 1,
+        "composite_resilience_score": 25005.0,
+        "relative_improvement_pct": 0.0,
+        "validation_status": "VERIFIED_BY_SIMULATION"
+      },
+      {
+        "plan_id": "PLAN-01-GREEDY",
+        "plan_name": "Greedy Direct Repair Baseline",
+        "strategy_type": "GREEDY_BASELINE",
+        "is_feasible": true,
+        "total_cost_usd": 45000.0,
+        "total_crews_required": 3,
+        "critical_facility_hours_at_risk": 15.75,
+        "population_hours_affected": 465000.0,
+        "time_to_full_stabilization_minutes": 180.0,
+        "final_failed_nodes_count": 11,
+        "final_at_risk_nodes_count": 1,
+        "composite_resilience_score": 25050.0,
+        "relative_improvement_pct": 0.0,
+        "validation_status": "VERIFIED_BY_SIMULATION"
+      }
+    ]
+  },
+  "limitations": [
+    "Scale filler assets are isolated synthetic nodes; the benchmark measures engine state/timeline overhead, not realistic 10k-node topology density.",
+    "Flat control removes all relationship data; it demonstrates the impact of graph context for this scenario, not a general-purpose flat-model benchmark.",
+    "One fixed seed and one scenario are used; results are descriptive, not statistical evidence across cities."
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "dataset": "datasets/synthetic/rippleford_160.json",
+  "seed": 42,
+  "default_horizon_hours": 6,
+  "timestep_minutes": 15,
+  "cases": [
+    {
+      "id": "baseline_substation_outage",
+      "kind": "failure",
+      "failed_node_id": "SUB-04"
+    },
+    {
+      "id": "standby_substation_tie_switch",
+      "kind": "intervention",
+      "node_id": "SUB-04",
+      "action": "SWITCH_TIE_LINE",
+      "apply_at_minute": 15,
+      "refuel_minutes": 0,
+      "failed_node_id": "SUB-04"
+    },
+    {
+      "id": "primary_power_edge_removed",
+      "kind": "relationship",
+      "source_id": "SUB-04",
+      "target_id": "WP-03",
+      "relationship_type": "POWERS",
+      "is_active": false,
+      "failed_node_id": "SUB-04"
+    },
+    {
+      "id": "pump_to_hospital_water_edge_removed",
+      "kind": "relationship",
+      "source_id": "WP-03",
+      "target_id": "H-02",
+      "relationship_type": "SUPPLIES_WATER_TO",
+      "is_active": false,
+      "failed_node_id": "SUB-04"
+    },
+    {
+      "id": "connected_to_tie_removed_control",
+      "kind": "relationship",
+      "source_id": "WP-06",
+      "target_id": "WP-03",
+      "relationship_type": "CONNECTED_TO",
+      "is_active": false,
+      "failed_node_id": "SUB-04"
+    },
+    {
+      "id": "pump_backup_extended",
+      "kind": "node_property",
+      "node_id": "WP-03",
+      "property": "backup_duration_minutes",
+      "value": 120,
+      "failed_node_id": "SUB-04"
+    },
+    {
+      "id": "backup_refuel_at_start",
+      "kind": "intervention",
+      "node_id": "WP-03",
+      "action": "ACTIVATE_BACKUP_FUEL",
+      "apply_at_minute": 0,
+      "refuel_minutes": 180,
+      "failed_node_id": "SUB-04"
+    },
+    {
+      "id": "backup_refuel_after_threshold",
+      "kind": "intervention",
+      "node_id": "WP-03",
+      "action": "ACTIVATE_BACKUP_FUEL",
+      "apply_at_minute": 105,
+      "refuel_minutes": 180,
+      "failed_node_id": "SUB-04"
+    },
+    {
+      "id": "pump_failure_direct",
+      "kind": "failure",
+      "failed_node_id": "WP-03"
+    },
+    {
+      "id": "hospital_failure_direct",
+      "kind": "failure",
+      "failed_node_id": "H-02"
+    }
+  ]
+}

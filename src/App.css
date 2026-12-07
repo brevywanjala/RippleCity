@@ -1,0 +1,49 @@
+/* src/App.css */
+.app-container {
+  text-align: center;
+  max-width: 600px;
+  margin: auto;
+}
+
+.speak-button {
+  margin-top: 10px;
+  padding: 8px 16px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+textarea {
+  width: 100%;
+  margin-top: 12px;
+  font-size: 1rem;
+  padding: 8px;
+}
+
+.dot-character {
+  display: inline-block;
+  margin: 20px auto;
+}
+
+.dot-row {
+  display: flex;
+  justify-content: center;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  margin: 2px;
+  border-radius: 50%;
+  background-color: #bbb;
+  transition: background-color 0.2s;
+}
+
+.dot.active {
+  background-color: #ff69b4; /* pink when speaking */
+}
+
+.empty {
+  width: 12px;
+  height: 12px;
+  margin: 2px;
+}
